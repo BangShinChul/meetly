@@ -1,0 +1,138 @@
+.recording-banner {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  background: linear-gradient(90deg, #dc2626, #ef4444);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  animation: banner-pulse 2s ease-in-out infinite;
+  font-family: inherit;
+}
+
+.recording-banner.paused {
+  background: linear-gradient(90deg, #d97706, #f59e0b);
+  animation: none;
+}
+
+@keyframes banner-pulse {
+  0%, 100% {
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.3);
+  }
+  50% {
+    box-shadow: 0 2px 20px rgba(220, 38, 38, 0.9);
+  }
+}
+
+.recording-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.recording-banner-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+  animation: dot-pulse 1.2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.recording-banner.paused .recording-banner-dot {
+  background: #fef3c7;
+  animation: none;
+  opacity: 0.6;
+}
+
+@keyframes dot-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.8);
+    transform: scale(1);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+    transform: scale(1.1);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+    transform: scale(1);
+  }
+}
+
+.recording-banner-label {
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.recording-banner-timer {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin-left: 8px;
+}
+
+.recording-banner-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.recording-banner-btn {
+  padding: 7px 14px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.15s;
+  backdrop-filter: blur(4px);
+}
+
+.recording-banner-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.recording-banner-btn-stop {
+  background: rgba(0, 0, 0, 0.35);
+  border-color: rgba(0, 0, 0, 0.5);
+}
+
+.recording-banner-btn-stop:hover {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.recording-banner-btn-resume {
+  background: rgba(255, 255, 255, 0.95);
+  color: #78350f;
+  border-color: rgba(255, 255, 255, 0.95);
+}
+
+.recording-banner-btn-resume:hover {
+  background: #fff;
+}
+
+@media (max-width: 640px) {
+  .recording-banner {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .recording-banner-label {
+    display: none;
+  }
+  .recording-banner-timer {
+    font-size: 18px;
+  }
+}

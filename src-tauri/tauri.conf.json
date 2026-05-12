@@ -1,0 +1,61 @@
+{
+  "$schema": "https://raw.githubusercontent.com/tauri-apps/tauri/dev/crates/tauri-config-schema/schema.json",
+  "productName": "Meetly",
+  "version": "0.1.0",
+  "identifier": "com.meetly.app",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build",
+    "beforeBundleCommand": "npm run fetch-models"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "width": 1024,
+        "height": 768,
+        "minWidth": 800,
+        "minHeight": 600,
+        "title": "Meetly"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost https://bedrock-runtime.*.amazonaws.com https://bedrock-mantle.*.api.aws https://api.openai.com https://api.anthropic.com https://huggingface.co https://*.huggingface.co http://localhost:11434 http://127.0.0.1:11434; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["dmg", "nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "models/*": "models/"
+    },
+    "copyright": "© 2025 Meetly",
+    "category": "Productivity",
+    "shortDescription": "Meetly — AI Meeting Assistant",
+    "longDescription": "Meetly records, transcribes, and summarizes meetings with AI — entirely on your device.",
+    "macOS": {
+      "minimumSystemVersion": "11.0",
+      "frameworks": [],
+      "entitlements": "Entitlements.plist",
+      "signingIdentity": null
+    },
+    "windows": {
+      "wix": null,
+      "nsis": {
+        "compression": "lzma",
+        "installMode": "currentUser",
+        "languages": ["English", "Korean"]
+      }
+    }
+  },
+  "plugins": {}
+}

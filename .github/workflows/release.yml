@@ -1,0 +1,97 @@
+# Build DMG (macOS) and .exe installer (Windows) when a version tag is pushed.
+#
+# Usage:
+#   git tag v0.1.0
+#   git push origin v0.1.0
+#
+# GitHub Actions then:
+#   1. Runs on macos-14 (Apple Silicon) + macos-13 (Intel) + windows-latest
+#   2. Installs Rust + Node + tauri-cli
+#   3. Pre-downloads the Whisper model
+#   4. Builds release bundles
+#   5. Uploads them as artifacts and attaches them to a GitHub Release
+#
+# Tag format: v<semver> (e.g. v0.1.0, v0.2.0-beta.1)
+# The release is created as a draft so you can review before publishing.
+
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-14
+            arch: aarch64
+            label: "macOS (Apple Silicon)"
+          - platform: macos-13
+            arch: x86_64
+            label: "macOS (Intel)"
+          - platform: windows-latest
+            arch: x86_64
+            label: "Windows (x64)"
+    runs-on: ${{ matrix.platform }}
+    name: ${{ matrix.label }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+
+      - name: Rust cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Pre-fetch whisper model
+        shell: bash
+        run: bash scripts/fetch-models.sh small
+
+      - name: Build Tauri bundle
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: "Meetly ${{ github.ref_name }}"
+          releaseBody: |
+            Automated release build.
+
+            **Installation:**
+            - macOS: See [INSTALL.md](../blob/main/INSTALL.md) for the Gatekeeper bypass
+            - Windows: Run the `.exe` installer
+
+            See the [CHANGELOG](../blob/main/CHANGELOG.md) for what's new.
+          releaseDraft: true
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          args: ""
+
+      - name: Upload unsigned build artifacts (backup)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: meetly-${{ matrix.arch }}-${{ matrix.platform }}
+          path: |
+            src-tauri/target/release/bundle/dmg/*.dmg
+            src-tauri/target/release/bundle/nsis/*.exe
+            src-tauri/target/release/bundle/msi/*.msi
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,346 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  width: 480px;
+  max-width: 92vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-h);
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--text);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.modal-close:hover {
+  background: var(--accent-bg);
+}
+
+.modal-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+  background: var(--bg);
+}
+
+.field-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+.field-input {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  background: var(--code-bg);
+  color: var(--text-h);
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: var(--accent-border);
+}
+
+.field-checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.btn-cancel {
+  background: var(--code-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-cancel:hover {
+  background: var(--accent-bg);
+}
+
+.btn-save {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-save:hover {
+  opacity: 0.9;
+}
+
+/* Ollama status panel */
+.ollama-status {
+  padding: 12px;
+  border-radius: 6px;
+  margin: 8px 0 12px;
+  font-size: 13px;
+}
+
+.ollama-status.running {
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  color: #166534;
+}
+
+.ollama-status.stopped {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.ollama-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ollama-badge {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 20px;
+  font-weight: bold;
+}
+
+.ollama-badge.ok {
+  background: #22c55e;
+  color: #fff;
+}
+
+.ollama-badge.bad {
+  background: #ef4444;
+  color: #fff;
+}
+
+.ollama-badge.checking {
+  background: #94a3b8;
+  color: #fff;
+}
+
+.btn-mini {
+  margin-left: auto;
+  padding: 2px 6px;
+  font-size: 12px;
+  background: transparent;
+  border: 1px solid currentColor;
+  color: inherit;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-mini:hover:not(:disabled) {
+  opacity: 0.8;
+}
+
+.ollama-models {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.ollama-models-label {
+  font-weight: 500;
+  margin-right: 4px;
+}
+
+.ollama-model-chip {
+  padding: 2px 8px;
+  background: #fff;
+  border: 1px solid #86efac;
+  border-radius: 12px;
+  font-size: 12px;
+  cursor: pointer;
+  color: #166534;
+}
+
+.ollama-model-chip:hover {
+  background: #bbf7d0;
+}
+
+.ollama-hint {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.ollama-hint code {
+  background: rgba(0, 0, 0, 0.05);
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-left: 4px;
+}
+
+.ollama-error {
+  margin-top: 6px;
+  font-family: monospace;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.ollama-install {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.ollama-install p {
+  margin: 4px 0;
+}
+
+.ollama-install-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0;
+}
+
+.ollama-install-row code {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.05);
+  padding: 4px 8px;
+  border-radius: 3px;
+  font-family: ui-monospace, monospace;
+}
+
+.ollama-install a {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+/* Summary prompt editor */
+.field-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.field-textarea {
+  width: 100%;
+  padding: 8px 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text-h);
+  resize: vertical;
+  min-height: 160px;
+  line-height: 1.5;
+}
+
+.field-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.btn-link {
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 2px 4px;
+  text-decoration: underline;
+}
+
+.btn-link:hover {
+  opacity: 0.8;
+}
+
+/* Bedrock model picker info card */
+.bedrock-model-info {
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: var(--accent-bg, #eff6ff);
+  border: 1px solid var(--border, #dbeafe);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bedrock-model-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: #1d4ed8;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 2px 6px;
+  border-radius: 3px;
+  align-self: flex-start;
+  word-break: break-all;
+}
+
+.bedrock-model-desc {
+  font-size: 13px;
+  color: var(--text, #475569);
+  line-height: 1.5;
+}
+
+.bedrock-model-tags {
+  display: flex;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.bedrock-model-tag {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  background: #1d4ed8;
+  color: #fff;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}

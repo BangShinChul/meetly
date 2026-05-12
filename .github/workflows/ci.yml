@@ -1,0 +1,35 @@
+# Run tests on every push + PR. Keeps main green.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    name: Frontend (vitest + tsc)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - run: npm ci
+      - run: npm run build       # tsc -b + vite build
+      - run: npm test -- --run
+
+  rust:
+    runs-on: macos-14            # Meetly uses CoreAudio — Linux CI would miss platform-specific bugs
+    name: Rust (cargo test + cargo check)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+      - run: cargo check --manifest-path src-tauri/Cargo.toml --all-targets
+      - run: cargo test --manifest-path src-tauri/Cargo.toml --lib

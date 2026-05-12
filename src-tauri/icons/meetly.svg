@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Meetly app icon
+  1024×1024 canvas. Design:
+    • Rounded-square background with a soft indigo gradient
+    • Two overlapping speech bubbles representing a meeting/conversation
+    • Small red dot to signal the recording + live-transcription capability
+  Intentionally kept minimal so it reads at 16 px (Dock icon).
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#4338CA"/>
+    </linearGradient>
+    <filter id="softshadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="14"/>
+      <feOffset dx="0" dy="12" result="off"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.18"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background: rounded square with gradient -->
+  <rect x="0" y="0" width="1024" height="1024" rx="228" ry="228" fill="url(#bg)"/>
+
+  <!-- Bubble 1 (back) - larger, upper-left -->
+  <g filter="url(#softshadow)">
+    <path d="
+      M 232 270
+      Q 232 214, 288 214
+      L 686 214
+      Q 742 214, 742 270
+      L 742 522
+      Q 742 578, 686 578
+      L 390 578
+      L 314 666
+      L 322 578
+      Q 232 578, 232 522
+      Z
+      "
+      fill="#ffffff" fill-opacity="0.95"/>
+  </g>
+
+  <!-- Bubble 2 (front) - smaller, lower-right, offset -->
+  <g filter="url(#softshadow)">
+    <path d="
+      M 402 466
+      Q 402 418, 450 418
+      L 806 418
+      Q 854 418, 854 466
+      L 854 698
+      Q 854 746, 806 746
+      L 598 746
+      L 532 820
+      L 542 746
+      Q 402 746, 402 698
+      Z
+      "
+      fill="#EEF2FF"/>
+  </g>
+
+  <!-- Three speaker dots inside back bubble to hint at multi-person chat -->
+  <g fill="#4338CA">
+    <circle cx="358" cy="396" r="32"/>
+    <circle cx="486" cy="396" r="32"/>
+    <circle cx="614" cy="396" r="32"/>
+  </g>
+
+  <!-- REC indicator — small red pulse dot in front bubble -->
+  <circle cx="512" cy="582" r="28" fill="#DC2626"/>
+  <circle cx="512" cy="582" r="28" fill="none" stroke="#DC2626" stroke-opacity="0.35" stroke-width="16"/>
+</svg>

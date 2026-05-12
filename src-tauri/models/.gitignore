@@ -1,0 +1,5 @@
+# Whisper model files are fetched at build time via `npm run fetch-models`.
+# Do not commit binaries.
+*.bin
+!.gitignore
+!README.md

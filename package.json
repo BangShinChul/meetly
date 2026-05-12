@@ -1,0 +1,35 @@
+{
+  "name": "meetly",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.app.json && vite build",
+    "test": "vitest run",
+    "test:integration": "vitest run && cargo test --manifest-path src-tauri/Cargo.toml",
+    "tauri": "tauri",
+    "fetch-models": "bash scripts/fetch-models.sh small",
+    "tauri:build": "npm run fetch-models && tauri build",
+    "check-size": "node scripts/check-bundle-size.mjs"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "jsdom": "^25.0.1",
+    "playwright": "^1.60.0",
+    "typescript": "~5.7.0",
+    "vite": "^6.0.0",
+    "vitest": "4.1.5"
+  }
+}
